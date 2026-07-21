@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { redirects, prefixRedirects } from '../data/redirects';
+
+// Passed to the inline script so old-site URLs bounce to their new homes.
+const redirectMap = JSON.stringify(redirects);
+const prefixMap = JSON.stringify(prefixRedirects);
+---
+
+<BaseLayout
+  title="Page not found | Beyond Accounts"
+  description="That page doesn’t exist — here’s how to find what you were looking for on the Beyond Accounts site."
+>
+  <script is:inline define:vars={{ redirectMap, prefixMap }}>
+    // Smart 404: map known old-site paths (and their subpaths) to new pages.
+    const exact = JSON.parse(redirectMap);
+    const prefixes = JSON.parse(prefixMap);
+    const path = location.pathname.replace(/\/+$/, '').replace(/^\/+/, '').toLowerCase();
+    let target = exact[path];
+    if (!target) {
+      const withSlash = '/' + path;
+      const hit = prefixes.find(([prefix]) => withSlash.startsWith(prefix.toLowerCase()));
+      if (hit) target = hit[1];
+    }
+    if (target) location.replace(target);
+  </script>
+
+  <section class="mx-auto max-w-2xl px-4 py-20 text-center sm:px-6">
+    <p class="text-sm font-semibold uppercase tracking-wider text-brand-mid">404</p>
+    <h1 class="mt-3 text-4xl font-semibold leading-tight text-brand">
+      We looked beyond the numbers — but not beyond this page
+    </h1>
+    <p class="mx-auto mt-5 max-w-lg leading-relaxed">
+      The page you’re after doesn’t exist here. If you followed a link from our
+      old website, the content has probably moved to one of these:
+    </p>
+    <ul class="mx-auto mt-8 flex max-w-md flex-wrap justify-center gap-3 text-sm font-semibold">
+      <li><a class="rounded-full border-2 border-brand px-4 py-2 text-brand hover:bg-brand hover:text-white" href="/">Home</a></li>
+      <li><a class="rounded-full border-2 border-brand px-4 py-2 text-brand hover:bg-brand hover:text-white" href="/services">Services</a></li>
+      <li><a class="rounded-full border-2 border-brand px-4 py-2 text-brand hover:bg-brand hover:text-white" href="/resources">Resources</a></li>
+      <li><a class="rounded-full border-2 border-brand px-4 py-2 text-brand hover:bg-brand hover:text-white" href="/contact">Contact</a></li>
+    </ul>
+  </section>
+</BaseLayout>

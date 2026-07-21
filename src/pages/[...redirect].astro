@@ -1,0 +1,31 @@
+---
+import { redirects } from '../data/redirects';
+
+export function getStaticPaths() {
+  return Object.entries(redirects).map(([oldPath, to]) => ({
+    params: { redirect: oldPath },
+    props: { to },
+  }));
+}
+
+const { to } = Astro.props;
+const dest = new URL(to, Astro.site);
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>This page has moved | Beyond Accounts</title>
+    <meta http-equiv="refresh" content={`0;url=${dest.href}`} />
+    <link rel="canonical" href={dest.href} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body style="font-family: system-ui, sans-serif; padding: 3rem 1.5rem; text-align: center">
+    <p>
+      This page has moved.
+      <a href={dest.href} style="color: #004b4a; font-weight: 600">Continue to {dest.pathname}</a>
+    </p>
+  </body>
+</html>

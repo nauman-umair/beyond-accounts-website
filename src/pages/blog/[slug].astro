@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const published = post.data.pubDate.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<BaseLayout
+  title={`${post.data.title} | Beyond Accounts`}
+  description={post.data.description}
+  ogType="article"
+>
+  <article class="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+    <a href="/blog" class="inline-flex items-center gap-1 text-sm font-semibold text-brand-mid hover:underline">
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12l7.5-7.5M3 12h18" />
+      </svg>
+      All posts
+    </a>
+
+    <div class="mt-4 flex flex-wrap items-center gap-3 text-sm">
+      <span class="rounded-full bg-brand-aqua/40 px-3 py-1 font-medium text-brand">{post.data.category}</span>
+      <time datetime={post.data.pubDate.toISOString()} class="text-ink/70">{published}</time>
+    </div>
+
+    <h1 class="mt-4 text-4xl font-semibold leading-tight text-brand">{post.data.title}</h1>
+
+    <div
+      class="prose prose-lg mt-8 max-w-none prose-headings:font-semibold prose-headings:text-brand prose-a:font-medium prose-a:text-brand prose-strong:text-ink prose-th:text-brand"
+    >
+      <Content />
+    </div>
+  </article>
+
+  <CtaBand />
+</BaseLayout>

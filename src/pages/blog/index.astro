@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout
+  title="Blog | Beyond Accounts"
+  description="Tax tips, Budget updates, and practice news from Beyond Accounts — written for business owners, not accountants."
+>
+  <PageHero
+    title="The Beyond Accounts blog"
+    intro="Tax tips, Budget breakdowns, and occasional practice news — written in plain English for the people who actually have to act on it."
+    showCtas={false}
+  />
+
+  <section class="pb-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      {
+        posts.length === 0 ? (
+          <p class="rounded-2xl bg-brand-aqua/20 p-6 leading-relaxed">
+            First posts are on their way — subscribe to the
+            <a href="/rss.xml" class="font-semibold text-brand underline">
+              RSS feed
+            </a>
+            or follow us on LinkedIn to catch them.
+          </p>
+        ) : (
+          <ul class="divide-y divide-brand/10">
+            {posts.map((post) => (
+              <li class="py-8 first:pt-0">
+                <article>
+                  <div class="flex flex-wrap items-center gap-3 text-sm">
+                    <span class="rounded-full bg-brand-aqua/40 px-3 py-1 font-medium text-brand">
+                      {post.data.category}
+                    </span>
+                    <time datetime={post.data.pubDate.toISOString()} class="text-ink/70">
+                      {formatDate(post.data.pubDate)}
+                    </time>
+                  </div>
+                  <h2 class="mt-3 text-2xl font-semibold text-brand">
+                    <a href={`/blog/${post.id}`} class="hover:underline">
+                      {post.data.title}
+                    </a>
+                  </h2>
+                  <p class="mt-3 leading-relaxed">{post.data.description}</p>
+                  <a
+                    href={`/blog/${post.id}`}
+                    class="mt-4 inline-flex items-center gap-1 font-semibold text-brand-mid hover:underline"
+                  >
+                    Read the post
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3" />
+                    </svg>
+                  </a>
+                </article>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <p class="mt-10 text-sm text-ink/70">
+        Prefer a feed? Subscribe via <a href="/rss.xml" class="font-medium text-brand underline">RSS</a>.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
