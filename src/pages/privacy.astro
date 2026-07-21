@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Privacy Policy | Beyond Accounts"
+  description="How Beyond Accounts Limited collects, uses, and protects personal information on beyondaccounts.co.uk."
+>
+  <div class="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+    <h1 class="text-4xl font-semibold leading-tight text-brand">Privacy policy</h1>
+    <p class="mt-3 text-sm text-ink/70">Last updated: July 2026</p>
+
+    <div class="mt-8 space-y-8 leading-relaxed">
+      <section>
+        <h2 class="text-2xl font-semibold text-brand">Who we are</h2>
+        <p class="mt-3">
+          {site.legalLine} Our registered office is {site.address.unit},
+          {site.address.park}, {site.address.city} {site.address.postcode}. We
+          are the data controller for personal information collected through
+          this website. You can contact us about anything in this policy at
+          <a class="font-medium text-brand underline" href={`mailto:${site.email}`}>{site.email}</a>
+          or on <a class="font-medium text-brand underline" href={site.phoneHref}>{site.phoneDisplay}</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-brand">What this policy covers</h2>
+        <p class="mt-3">
+          This policy covers your use of beyondaccounts.co.uk. If you become a
+          client, the personal information we handle while acting for you is
+          covered separately by your engagement letter and our professional
+          obligations, including anti-money-laundering law.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-brand">Information we collect</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-6">
+          <li>
+            <strong>Discovery form.</strong> If you complete the form on our
+            contact page, we receive the details you enter — typically your
+            name, contact details, and information about your business. The
+            form is provided by Weavely, which processes your answers on our
+            behalf.
+          </li>
+          <li>
+            <strong>Consultation bookings.</strong> If you book a consultation,
+            Google Calendar’s appointment scheduling collects your name,
+            contact details, and chosen time so we can hold the appointment.
+          </li>
+          <li>
+            <strong>Direct contact.</strong> If you email or call us, we keep
+            the correspondence for as long as we need it to deal with your
+            enquiry.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-brand">Cookies and analytics</h2>
+        <p class="mt-3">
+          This website does not set analytics or advertising cookies. Embedded
+          third-party services — the Weavely discovery form, the Google map,
+          and Google Calendar booking — may set their own cookies and process
+          data under their own privacy policies when you interact with them.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-brand">How we use your information</h2>
+        <p class="mt-3">
+          We use the information above to respond to your enquiry, hold
+          consultations you book, and prepare quotes you ask us for — our
+          legitimate interest in responding to people who contact us, and,
+          where you go on to engage us, the steps needed to enter a contract.
+          We don’t sell your information or use it for third-party marketing.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-brand">How long we keep it</h2>
+        <p class="mt-3">
+          Enquiry information is kept only as long as needed to deal with your
+          enquiry and any follow-up. If you become a client, retention is
+          governed by our engagement terms and legal obligations.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-semibold text-brand">Your rights</h2>
+        <p class="mt-3">
+          Under UK data protection law you can ask for access to, correction
+          of, or deletion of your personal information, object to or restrict
+          our use of it, and ask for it in a portable format. Email
+          <a class="font-medium text-brand underline" href={`mailto:${site.email}`}>{site.email}</a>
+          and we’ll respond promptly. If you’re unhappy with how we’ve handled
+          your information, you can complain to the Information Commissioner’s
+          Office at
+          <a class="font-medium text-brand underline" href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk<span class="sr-only"> (opens in a new tab)</span></a>.
+        </p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,168 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+import iconLimitedCompany from '../assets/illustrations/services/limited-company.png';
+import iconSelfAssessment from '../assets/illustrations/services/self-assessment.png';
+import iconBookkeeping from '../assets/illustrations/services/bookkeeping.png';
+import iconVat from '../assets/illustrations/services/vat-returns.png';
+import iconPayroll from '../assets/illustrations/services/payroll.png';
+import iconAudits from '../assets/illustrations/services/statutory-audits.png';
+import iconStartUp from '../assets/illustrations/services/start-up-advisory.png';
+import iconCharity from '../assets/illustrations/services/charity-accounting.png';
+
+const sections = [
+  {
+    id: 'limited-company-accounts-and-tax',
+    name: 'Limited Company Accounts & Tax',
+    icon: iconLimitedCompany,
+    alt: 'Stack of accounts ledgers with building blocks on the cover',
+    paragraphs: [
+      'Under Corporation Tax Self Assessment, getting your company’s tax right is legally your responsibility — so we make it ours. We prepare your annual accounts and company tax return, file them with Companies House and HMRC on time, and calculate exactly what corporation tax to pay and when, including quarterly instalments where they apply.',
+      'Beyond the filings, we plan: director remuneration, dividend timing, and reliefs that owner-managed businesses often leave unclaimed.',
+    ],
+    related: { label: 'For small businesses', href: '/small-businesses' },
+  },
+  {
+    id: 'self-assessment',
+    name: 'Self Assessment',
+    icon: iconSelfAssessment,
+    alt: 'Tax return form with a tick and a pen',
+    paragraphs: [
+      'We take the headache out of Self Assessment for sole traders, partnerships, company directors, and dental associates. Your return is prepared accurately and filed on time, with your liabilities calculated and payment dates flagged well in advance — no surprises in January.',
+      'Year-round advice covers income tax, National Insurance, capital gains, and inheritance tax — including estate planning when you’re thinking further ahead. And with Making Tax Digital for Income Tax now live for higher-earning sole traders and landlords, we’ll tell you exactly what it means for you and handle the quarterly updates.',
+    ],
+    related: { label: 'For dentists', href: '/dentists' },
+  },
+  {
+    id: 'bookkeeping',
+    name: 'Bookkeeping',
+    icon: iconBookkeeping,
+    alt: 'Open ledger book beneath a small cloud',
+    paragraphs: [
+      'Tidy books are the foundation of everything else we do — so we keep yours in Xero, reconciled and current, whether we run them fully or review what you’ve done and produce management reports.',
+      'No in-house bookkeeper? We can take on the role entirely. Prefer to keep it internal? We’ll set up Xero properly and train your team on the parts they’ll actually use.',
+    ],
+    related: { label: 'For small businesses', href: '/small-businesses' },
+  },
+  {
+    id: 'vat-returns',
+    name: 'VAT Returns',
+    icon: iconVat,
+    alt: 'Percentage symbol inside circular arrows',
+    paragraphs: [
+      'VAT is easy to get wrong and expensive to get wrong at scale. We handle registration at the right moment, recommend the scheme that suits your business, and prepare and file your returns digitally through Xero — fully Making Tax Digital compliant.',
+      'If HMRC ever queries a return, we deal with them on your behalf.',
+    ],
+  },
+  {
+    id: 'payroll-and-auto-enrolment',
+    name: 'Payroll & Auto-Enrolment',
+    icon: iconPayroll,
+    alt: 'Open envelope of coins sheltered by an umbrella',
+    paragraphs: [
+      'Paying people correctly, on time, every time — without it eating your week. We run payroll end to end: payslips, Real Time Information submissions to HMRC, pension auto-enrolment duties, and year-end P60s and P11Ds.',
+      'Flexible by design: fully outsourced, or software set-up and training if you’d rather keep payroll in-house.',
+    ],
+  },
+  {
+    id: 'statutory-audits',
+    name: 'Statutory Audits',
+    icon: iconAudits,
+    alt: 'Magnifying glass examining a ticked document',
+    paragraphs: [
+      'We are registered statutory auditors, authorised by the ACCA — so when your company or charity needs an audit, you don’t need a second firm. Our audits are planned around your organisation, conducted efficiently, and delivered with findings you can actually use.',
+      'Sadia, our lead auditor, specialises in charity audits and independent examinations — a rarity among firms our size.',
+    ],
+    related: { label: 'For charities', href: '/charities' },
+  },
+  {
+    id: 'business-start-up-advisory',
+    name: 'Business Start-Up Advisory',
+    icon: iconStartUp,
+    alt: 'Paper plane launching from an open box',
+    paragraphs: [
+      'Bring us your business idea and we’ll help you make it real. We advise on the right structure — sole trader, partnership, or limited company — handle formation and tax registrations, and set up your bookkeeping so you’re compliant from day one.',
+      'When you need funding, we prepare business plans and financial forecasts that stand up to bank and investor scrutiny, and support you through the conversations.',
+    ],
+    related: { label: 'For start-ups', href: '/small-businesses' },
+  },
+  {
+    id: 'charity-and-non-profit-accounting',
+    name: 'Charity & Non-Profit Accounting',
+    icon: iconCharity,
+    alt: 'Hand holding a heart above a donation record',
+    paragraphs: [
+      'Fund accounting, SORP reporting, and the transparency your trustees and funders expect. We prepare charity accounts that meet OSCR’s requirements, carry out independent examinations, and conduct full charity audits where the thresholds demand one.',
+      'It’s one of our founding specialisms — not a sideline.',
+    ],
+    related: { label: 'For charities', href: '/charities' },
+  },
+];
+---
+
+<BaseLayout
+  title="Services | Beyond Accounts"
+  description="Accounts, tax, bookkeeping, VAT, payroll, statutory audits, start-up advisory, and charity accounting — every service delivered on fixed, agreed-in-advance fees."
+>
+  <PageHero
+    title="What we do"
+    intro="Eight services, delivered properly, on fixed fees agreed before any work starts. Jump straight to the one you need — or book a consultation and we’ll tell you which ones you actually do."
+    showCtas={false}
+  />
+
+  <nav aria-label="Services on this page" class="border-y border-brand/10 bg-brand-aqua/20">
+    <ul class="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-6 gap-y-2 px-4 py-4 text-sm font-medium sm:px-6">
+      {
+        sections.map(({ id, name }) => (
+          <li>
+            <a class="text-brand hover:underline" href={`#${id}`}>
+              {name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class="mx-auto max-w-4xl divide-y divide-brand/10 px-4 sm:px-6">
+    {
+      sections.map(({ id, name, icon, alt, paragraphs, related }) => (
+        <section id={id} class="scroll-mt-28 py-14">
+          <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
+            <div class="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl bg-brand-aqua/25 p-3">
+              <Image src={icon} widths={[200, 400]} sizes="96px" alt={alt} class="max-h-full w-auto" />
+            </div>
+            <div>
+              <h2 class="text-2xl font-semibold text-brand">{name}</h2>
+              {paragraphs.map((p) => (
+                <p class="mt-4 leading-relaxed">{p}</p>
+              ))}
+              {related && (
+                <a href={related.href} class="mt-4 inline-flex items-center gap-1 font-semibold text-brand-mid hover:underline">
+                  {related.label}
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3" />
+                  </svg>
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <div class="mx-auto max-w-4xl px-4 pb-14 sm:px-6">
+    <aside class="rounded-2xl border border-brand/10 bg-brand-aqua/20 p-6 text-sm leading-relaxed">
+      <strong class="text-brand">Also here when you need us:</strong> support and
+      representation for HMRC enquiries and investigations, fee protection cover
+      so an enquiry never means unexpected accountancy bills, and estate
+      planning advice. Just ask.
+    </aside>
+  </div>
+
+  <CtaBand />
+</BaseLayout>

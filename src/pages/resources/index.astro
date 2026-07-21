@@ -1,0 +1,233 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+
+const scottishBands = [
+  ['Personal Allowance', 'Up to £12,570', '0%'],
+  ['Starter rate', '£12,571 – £16,537', '19%'],
+  ['Basic rate', '£16,538 – £29,526', '20%'],
+  ['Intermediate rate', '£29,527 – £43,662', '21%'],
+  ['Higher rate', '£43,663 – £75,000', '42%'],
+  ['Advanced rate', '£75,001 – £125,140', '45%'],
+  ['Top rate', 'Over £125,140', '48%'],
+];
+
+const keyDates = [
+  {
+    group: 'Self Assessment',
+    items: [
+      ['Register for Self Assessment', '5 October'],
+      ['Online return filed & tax paid (plus first payment on account)', '31 January'],
+      ['Second payment on account', '31 July'],
+    ],
+  },
+  {
+    group: 'Making Tax Digital quarterly updates',
+    items: [
+      ['Quarter to 5 July', '7 August'],
+      ['Quarter to 5 October', '7 November'],
+      ['Quarter to 5 January', '7 February'],
+      ['Quarter to 5 April', '7 May'],
+    ],
+  },
+  {
+    group: 'Limited companies',
+    items: [
+      ['Corporation tax payment', '9 months + 1 day after year end'],
+      ['Accounts to Companies House', '9 months after year end'],
+      ['Company tax return (CT600)', '12 months after year end'],
+      ['Confirmation statement', 'At least annually'],
+    ],
+  },
+  {
+    group: 'VAT & employers',
+    items: [
+      ['VAT return & payment', '1 month + 7 days after each quarter'],
+      ['PAYE/NIC to HMRC (electronic)', '22nd of the following month'],
+      ['P60s to employees', '31 May'],
+      ['P11D benefits forms', '6 July'],
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Resources: Tax Rates, Key Dates & Guides | Beyond Accounts"
+  description="Current UK and Scottish tax rates for 2026/27, the deadlines that matter, and practical plain-English guides — curated by Beyond Accounts in Glasgow."
+>
+  <PageHero
+    title="Resources"
+    intro="The rates, dates, and practical guides we actually use with clients — kept current, written in plain English, and free of the hundred-page factsheet libraries nobody reads."
+    showCtas={false}
+  />
+
+  <!-- Tax rates -->
+  <section class="border-y border-brand/10 bg-brand-aqua/15">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <h2 class="text-3xl font-semibold text-brand">Tax rates & key allowances 2026/27</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-ink/80">
+        For the tax year 6 April 2026 to 5 April 2027. Last reviewed July 2026;
+        updated after each Budget. Figures are a general summary — how they
+        apply to you depends on your circumstances.
+      </p>
+
+      <div class="mt-10 grid gap-8 lg:grid-cols-2">
+        <div class="rounded-2xl border border-brand/10 bg-white p-6">
+          <h3 class="text-lg font-semibold text-brand">Scottish income tax (non-savings income)</h3>
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead>
+                <tr class="border-b-2 border-brand/20 text-brand">
+                  <th scope="col" class="py-2 pr-4 font-semibold">Band</th>
+                  <th scope="col" class="py-2 pr-4 font-semibold">Income</th>
+                  <th scope="col" class="py-2 font-semibold">Rate</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-brand/10">
+                {
+                  scottishBands.map(([band, range, rate]) => (
+                    <tr>
+                      <th scope="row" class="py-2.5 pr-4 font-medium">{band}</th>
+                      <td class="py-2.5 pr-4">{range}</td>
+                      <td class="py-2.5 font-semibold text-brand">{rate}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3 text-xs leading-relaxed text-ink/70">
+            Applies to wages, profits, and rents of Scottish taxpayers. Savings
+            and dividend income use UK-wide bands (basic to £50,270, higher to
+            £125,140).
+          </p>
+        </div>
+
+        <div class="space-y-8">
+          <div class="rounded-2xl border border-brand/10 bg-white p-6">
+            <h3 class="text-lg font-semibold text-brand">Dividends</h3>
+            <ul class="mt-3 space-y-1.5 text-sm leading-relaxed">
+              <li>Dividend allowance: <strong>£500</strong></li>
+              <li>Basic rate: <strong>10.75%</strong> · Higher rate: <strong>35.75%</strong> · Additional rate: <strong>39.35%</strong></li>
+              <li class="text-xs text-ink/70">Ordinary and upper rates rose 2 percentage points on 6 April 2026.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-brand/10 bg-white p-6">
+            <h3 class="text-lg font-semibold text-brand">National Insurance</h3>
+            <ul class="mt-3 space-y-1.5 text-sm leading-relaxed">
+              <li>Employees: <strong>8%</strong> on £12,570–£50,270, <strong>2%</strong> above</li>
+              <li>Employers: <strong>15%</strong> above £5,000 per employee</li>
+              <li>Employment Allowance: up to <strong>£10,500</strong> off employer NIC</li>
+              <li>Self-employed Class 4: <strong>6%</strong> on £12,570–£50,270, <strong>2%</strong> above</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-brand/10 bg-white p-6">
+            <h3 class="text-lg font-semibold text-brand">Corporation tax</h3>
+            <ul class="mt-3 space-y-1.5 text-sm leading-relaxed">
+              <li>Small profits rate (up to £50,000): <strong>19%</strong></li>
+              <li>Main rate (over £250,000): <strong>25%</strong></li>
+              <li>Marginal relief tapers between the two</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-brand/10 bg-white p-6">
+          <h3 class="text-lg font-semibold text-brand">VAT</h3>
+          <ul class="mt-3 space-y-1.5 text-sm leading-relaxed">
+            <li>Standard rate: <strong>20%</strong> · Reduced: <strong>5%</strong> · Zero: <strong>0%</strong></li>
+            <li>Registration threshold: <strong>£90,000</strong> (rolling 12 months)</li>
+            <li>Deregistration threshold: <strong>£88,000</strong></li>
+          </ul>
+          <h3 class="mt-6 text-lg font-semibold text-brand">Capital gains tax</h3>
+          <ul class="mt-3 space-y-1.5 text-sm leading-relaxed">
+            <li>Annual exempt amount: <strong>£3,000</strong></li>
+            <li>Rates: <strong>18%</strong> (basic) / <strong>24%</strong> (higher)</li>
+            <li>Business Asset Disposal Relief: <strong>18%</strong> (from 6 April 2026), £1m lifetime limit</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-brand/10 bg-white p-6">
+          <h3 class="text-lg font-semibold text-brand">Other allowances</h3>
+          <ul class="mt-3 space-y-1.5 text-sm leading-relaxed">
+            <li>Inheritance tax nil-rate band: <strong>£325,000</strong> (+ <strong>£175,000</strong> residence band)</li>
+            <li>Pension annual allowance: <strong>£60,000</strong></li>
+            <li>ISA allowance: <strong>£20,000</strong></li>
+            <li>National Living Wage (21+): <strong>£12.71/hour</strong> from April 2026</li>
+          </ul>
+          <h3 class="mt-6 text-lg font-semibold text-brand">Making Tax Digital for Income Tax</h3>
+          <p class="mt-3 text-sm leading-relaxed">
+            Live since 6 April 2026 for sole traders and landlords with
+            qualifying income over <strong>£50,000</strong> — dropping to
+            £30,000 in April 2027 and £20,000 in April 2028. Digital records
+            plus quarterly updates replace the single annual return.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key dates -->
+  <section>
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <h2 class="text-3xl font-semibold text-brand">Key dates & deadlines</h2>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2">
+        {
+          keyDates.map(({ group, items }) => (
+            <div class="rounded-2xl border border-brand/10 p-6">
+              <h3 class="text-lg font-semibold text-brand">{group}</h3>
+              <dl class="mt-4 space-y-3 text-sm">
+                {items.map(([what, when]) => (
+                  <div class="flex items-baseline justify-between gap-4">
+                    <dt class="leading-relaxed">{what}</dt>
+                    <dd class="shrink-0 font-semibold text-brand">{when}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Guides -->
+  <section class="border-t border-brand/10">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <h2 class="text-3xl font-semibold text-brand">Guides</h2>
+      <p class="mt-3 max-w-3xl leading-relaxed">
+        Short, practical explainers written in our own words — no recycled
+        factsheet library.
+      </p>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          guides.map((guide) => (
+            <a
+              href={`/resources/${guide.id}`}
+              class="group flex h-full flex-col rounded-2xl border border-brand/10 p-6 transition hover:border-brand-mid hover:shadow-sm"
+            >
+              <h3 class="text-lg font-semibold text-brand group-hover:underline">{guide.data.title}</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed">{guide.data.description}</p>
+              <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-mid">
+                Read the guide
+                <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3" />
+                </svg>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Rather just ask?"
+    text="Guides are general; your situation isn’t. A free consultation gets you an answer that applies to you."
+  />
+</BaseLayout>

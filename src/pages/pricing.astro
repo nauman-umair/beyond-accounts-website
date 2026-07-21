@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+
+const rows = [
+  { service: 'Self Assessment tax return', from: '£40/month', detail: '£480/year' },
+  {
+    service: 'Limited company accounts & corporation tax',
+    from: '£125/month',
+    detail: '£1,500/year',
+  },
+  { service: 'VAT returns', from: 'Quoted separately', detail: null },
+  { service: 'Bookkeeping', from: 'Quoted separately', detail: null },
+  { service: 'Payroll & auto-enrolment', from: 'Quoted separately', detail: null },
+];
+---
+
+<BaseLayout
+  title="Pricing | Beyond Accounts"
+  description="Transparent fixed fees: Self Assessment from £40/month, limited company accounts and corporation tax from £125/month, all VAT inclusive. Your quote is agreed before any work starts."
+>
+  <PageHero
+    title="Pricing that says the number out loud"
+    intro="We don’t charge by the hour. Every engagement is a fixed fee agreed before any work starts — here’s where our pricing begins."
+    showCtas={false}
+  />
+
+  <section class="pb-4">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="overflow-x-auto rounded-2xl border border-brand/10 shadow-sm">
+        <table class="w-full min-w-[28rem] text-left">
+          <caption class="sr-only">Beyond Accounts pricing by service</caption>
+          <thead>
+            <tr class="bg-brand text-white">
+              <th scope="col" class="px-6 py-4 font-semibold">Service</th>
+              <th scope="col" class="px-6 py-4 font-semibold">From</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-brand/10 bg-white">
+            {
+              rows.map(({ service, from, detail }) => (
+                <tr>
+                  <th scope="row" class="px-6 py-5 font-medium">
+                    {service}
+                  </th>
+                  <td class="px-6 py-5">
+                    <span class="font-semibold text-brand">{from}</span>
+                    {detail && <span class="ml-2 text-sm text-ink/70">({detail})</span>}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="mt-8 space-y-3 text-sm leading-relaxed">
+        <li class="flex items-start gap-3">
+          <svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-mid" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+          </svg>
+          All figures are VAT inclusive.
+        </li>
+        <li class="flex items-start gap-3">
+          <svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-mid" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+          </svg>
+          Self Assessment under Making Tax Digital is priced separately and included in your
+          personalised quote.
+        </li>
+        <li class="flex items-start gap-3">
+          <svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-mid" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+          </svg>
+          Every quote is bespoke to your business — you’ll know the exact number before we touch
+          your books.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="mx-auto max-w-3xl px-4 py-14 text-center sm:px-6">
+      <h2 class="text-2xl font-semibold text-brand">How your quote comes together</h2>
+      <p class="mx-auto mt-4 max-w-2xl leading-relaxed">
+        In a free consultation we’ll look at your circumstances — entity type,
+        transaction volumes, VAT position, payroll headcount — and give you one
+        clear annual figure, payable monthly. It stays fixed unless your
+        business changes, and if it ever needs to change, we agree it with you
+        first.
+      </p>
+      <a
+        href={site.bookingUrl}
+        target="_blank"
+        rel="noopener"
+        class="mt-8 inline-block rounded-full bg-brand-orange px-6 py-3.5 font-semibold text-ink transition hover:brightness-95"
+      >
+        Book a free consultation to get your fixed quote<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Prefer to start in writing?"
+    text="Tell us about your business through the discovery form and we’ll reply with tailored questions — and a quote once we understand the shape of the work."
+  />
+</BaseLayout>
