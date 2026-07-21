@@ -17,12 +17,14 @@
   html {
     font-family: var(--font-sans);
     color: var(--color-ink);
-    scroll-behavior: smooth;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
+  /* Smooth scrolling for in-page anchor clicks only — html:focus-within
+     avoids animating (and sometimes losing) the initial #anchor jump on
+     a fresh page load. */
+  @media (prefers-reduced-motion: no-preference) {
+    html:focus-within {
+      scroll-behavior: smooth;
     }
   }
 

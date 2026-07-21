@@ -26,18 +26,18 @@ const { title, intro, image, imageAlt = '', showCtas = true } = Astro.props;
       <p class="mt-6 max-w-xl text-lg leading-relaxed">{intro}</p>
       {
         showCtas && (
-          <div class="mt-8 flex flex-wrap gap-4">
+          <div class="mt-8 flex flex-wrap gap-3">
             <a
               href={site.bookingUrl}
               target="_blank"
               rel="noopener"
-              class="rounded-full bg-brand-orange px-6 py-3.5 font-semibold text-ink transition hover:brightness-95"
+              class="rounded-full bg-brand-orange px-5 py-3 font-semibold text-ink transition hover:brightness-95"
             >
               Book a free consultation<span class="sr-only"> (opens in a new tab)</span>
             </a>
             <a
               href="/contact#discovery-form"
-              class="rounded-full border-2 border-brand px-6 py-3.5 font-semibold text-brand transition hover:bg-brand hover:text-white"
+              class="rounded-full border-2 border-brand px-5 py-3 font-semibold text-brand transition hover:bg-brand hover:text-white"
             >
               Tell us about your business
             </a>

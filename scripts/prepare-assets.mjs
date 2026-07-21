@@ -31,8 +31,10 @@ await Promise.all(Object.values(out).map((d) => mkdir(d, { recursive: true })));
 const png = { compressionLevel: 9, palette: true, quality: 90 };
 
 /** Resize to max width (never upscale), save as optimised palette PNG. */
-async function prep(src, dest, maxWidth) {
-  const img = sharp(src).resize({ width: maxWidth, withoutEnlargement: true });
+async function prep(src, dest, maxWidth, { trim = false } = {}) {
+  let img = sharp(src);
+  if (trim) img = img.trim({ threshold: 25 });
+  img = img.resize({ width: maxWidth, withoutEnlargement: true });
   await img.png(png).toFile(dest);
   const { width, height } = await sharp(dest).metadata();
   console.log(`${path.basename(dest)}: ${width}x${height}`);
@@ -62,7 +64,8 @@ const serviceIcons = [
   ['service-charity-and-non-profit-accounting.png', 'charity-accounting.png'],
 ];
 for (const [src, dest] of serviceIcons) {
-  await prep(path.join(firefly, src), path.join(out.services, dest), 600);
+  // Trim the generous white margins so icons fill their display tiles.
+  await prep(path.join(firefly, src), path.join(out.services, dest), 600, { trim: true });
 }
 
 // —— Logos (File-01 teal/black horizontal, File-03 white horizontal) ——
