@@ -1,0 +1,241 @@
+---
+import { Image, Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Testimonial from '../components/Testimonial.astro';
+import { site } from '../data/site';
+import { services } from '../data/services';
+import { testimonials } from '../data/testimonials';
+
+import hero from '../assets/illustrations/hero.png';
+import dentists from '../assets/illustrations/dentists.png';
+import smallBusinesses from '../assets/illustrations/small-businesses.png';
+import charities from '../assets/illustrations/charities.png';
+
+import iconLimitedCompany from '../assets/illustrations/services/limited-company.png';
+import iconSelfAssessment from '../assets/illustrations/services/self-assessment.png';
+import iconBookkeeping from '../assets/illustrations/services/bookkeeping.png';
+import iconVat from '../assets/illustrations/services/vat-returns.png';
+import iconPayroll from '../assets/illustrations/services/payroll.png';
+import iconAudits from '../assets/illustrations/services/statutory-audits.png';
+import iconStartUp from '../assets/illustrations/services/start-up-advisory.png';
+import iconCharity from '../assets/illustrations/services/charity-accounting.png';
+
+const specialisms = [
+  {
+    href: '/dentists',
+    title: 'Dentists',
+    text: 'Associates, practice owners, and squat practices — accounts and tax from a team that knows dental finances inside out.',
+    image: dentists,
+    alt: 'Dentist in scrubs standing beside a dental chair, with an approved document and shield above',
+  },
+  {
+    href: '/small-businesses',
+    title: 'Small Businesses & Start-ups',
+    text: 'From first registration to established trading — accounts, tax, and advice that grows with you.',
+    image: smallBusinesses,
+    alt: 'Shopfront and laptop linked by an arrow rising towards a flag',
+  },
+  {
+    href: '/charities',
+    title: 'Charities & Non-Profits',
+    text: 'Independent examinations, charity audits, and SORP-compliant accounts for Scottish charities.',
+    image: charities,
+    alt: 'Open hands holding a knotted heart above balanced scales',
+  },
+];
+
+const whyPoints = [
+  {
+    title: 'Fixed, transparent fees',
+    text: 'You’ll know the cost before any work starts — we never bill by the hour.',
+  },
+  {
+    title: 'Jargon-free advice',
+    text: 'Plain-English answers you can act on, not accountancy-speak.',
+  },
+  {
+    title: 'Xero-only practice',
+    text: 'One platform, mastered: clean data, faster answers, certified Xero partners.',
+  },
+  {
+    title: 'ACCA-registered auditors',
+    text: 'Regulated by the ACCA and authorised as statutory auditors in the UK.',
+  },
+];
+
+const serviceIcons = {
+  'limited-company-accounts-and-tax': {
+    image: iconLimitedCompany,
+    alt: 'Stack of accounts ledgers with building blocks on the cover',
+  },
+  'self-assessment': { image: iconSelfAssessment, alt: 'Tax return form with a tick and a pen' },
+  bookkeeping: { image: iconBookkeeping, alt: 'Open ledger book beneath a small cloud' },
+  'vat-returns': { image: iconVat, alt: 'Percentage symbol inside circular arrows' },
+  'payroll-and-auto-enrolment': {
+    image: iconPayroll,
+    alt: 'Open envelope of coins sheltered by an umbrella',
+  },
+  'statutory-audits': {
+    image: iconAudits,
+    alt: 'Magnifying glass examining a ticked document',
+  },
+  'business-start-up-advisory': {
+    image: iconStartUp,
+    alt: 'Paper plane launching from an open box',
+  },
+  'charity-and-non-profit-accounting': {
+    image: iconCharity,
+    alt: 'Hand holding a heart above a donation record',
+  },
+} as const;
+---
+
+<BaseLayout
+  title="Beyond Accounts — Chartered Certified Accountants in Glasgow"
+  description={site.description}
+>
+  <!-- Hero -->
+  <section class="overflow-hidden">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:py-20">
+      <div>
+        <h1 class="text-4xl font-semibold leading-tight text-brand sm:text-5xl">
+          We look beyond the numbers
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed">
+          Independent Scottish firm of chartered certified accountants in
+          Glasgow. Fixed fees, plain English, and specialist expertise for
+          dentists, small businesses, and charities.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a
+            href={site.bookingUrl}
+            target="_blank"
+            rel="noopener"
+            class="rounded-full bg-brand-orange px-6 py-3.5 font-semibold text-ink transition hover:brightness-95"
+          >
+            Book a free consultation<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a
+            href="/contact#discovery-form"
+            class="rounded-full border-2 border-brand px-6 py-3.5 font-semibold text-brand transition hover:bg-brand hover:text-white"
+          >
+            Tell us about your business
+          </a>
+        </div>
+      </div>
+      <Picture
+        src={hero}
+        formats={['webp']}
+        fallbackFormat="png"
+        widths={[480, 800, 1200, 1600]}
+        sizes="(min-width: 1024px) 560px, 100vw"
+        alt="The two Beyond Accounts founders, seen from behind, looking past financial charts to a road that leads towards a rising sun"
+        class="w-full"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
+  <!-- Specialisms -->
+  <section class="bg-brand-aqua/20">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <h2 class="text-center text-3xl font-semibold text-brand">Who we work with</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-center leading-relaxed">
+        Specialist knowledge where it matters most — chosen sectors, not a
+        little bit of everything.
+      </p>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {
+          specialisms.map(({ href, title, text, image, alt }) => (
+            <a
+              href={href}
+              class="group flex flex-col rounded-2xl border border-brand/10 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+            >
+              <div class="flex h-44 items-center justify-center">
+                <Image
+                  src={image}
+                  widths={[400, 800]}
+                  sizes="(min-width: 768px) 320px, 90vw"
+                  alt={alt}
+                  class="max-h-44 w-auto"
+                />
+              </div>
+              <h3 class="mt-5 text-xl font-semibold text-brand group-hover:underline">{title}</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed">{text}</p>
+              <span class="mt-4 inline-flex items-center gap-1 font-semibold text-brand-mid">
+                Find out more
+                <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3" />
+                </svg>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Beyond Accounts -->
+  <section>
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <h2 class="text-center text-3xl font-semibold text-brand">Why Beyond Accounts</h2>
+      <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          whyPoints.map(({ title, text }) => (
+            <div class="rounded-2xl bg-brand-aqua/20 p-6">
+              <h3 class="font-semibold text-brand">{title}</h3>
+              <p class="mt-2 text-sm leading-relaxed">{text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Services strip -->
+  <section class="border-y border-brand/10">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <h2 class="text-center text-3xl font-semibold text-brand">What we do</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-center leading-relaxed">
+        Everything a modern practice should cover — and nothing you don’t need.
+      </p>
+      <ul class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        {
+          services.map(({ id, name }) => (
+            <li>
+              <a
+                href={`/services#${id}`}
+                class="flex h-full flex-col items-center gap-3 rounded-2xl border border-brand/10 p-5 text-center transition hover:border-brand-mid hover:shadow-sm"
+              >
+                <Image
+                  src={serviceIcons[id].image}
+                  widths={[200, 400]}
+                  sizes="180px"
+                  alt={serviceIcons[id].alt}
+                  class="h-20 w-auto"
+                />
+                <span class="text-sm font-semibold text-brand">{name}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section>
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <h2 class="text-center text-3xl font-semibold text-brand">What clients say</h2>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <Testimonial {...testimonials.amna} />
+        <Testimonial {...testimonials.hajra} />
+        <Testimonial {...testimonials.nazim} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

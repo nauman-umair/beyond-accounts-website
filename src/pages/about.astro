@@ -1,0 +1,123 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+import portraitSadia from '../assets/illustrations/portrait-sadia.png';
+import portraitNauman from '../assets/illustrations/portrait-nauman.png';
+
+const howWeWork = [
+  {
+    title: 'Simplified advice',
+    text: 'Numbers can get complicated; our advice never is. Hand over your paperwork and you’ll get clear, jargon-free answers about where you stand and where you’re heading.',
+  },
+  {
+    title: 'Transparent fixed pricing',
+    text: 'We agree every fee before any work starts. No hourly billing, no hidden extras — just a fair, fixed price you can budget around.',
+  },
+  {
+    title: 'Responsive by design',
+    text: 'A quick email question or an in-depth planning session — either way, you’ll get a prompt reply from someone who knows your business.',
+  },
+];
+
+const founders = [
+  {
+    name: 'Sadia Ali, FCCA',
+    title: 'Founder & Lead Auditor',
+    bio: 'Audit-qualified with 19+ years in accountancy, 9+ of them in audit. Sadia specialises in charity audits, independent examinations, and dental associates.',
+    image: portraitSadia,
+    alt: 'Illustrated portrait of Sadia Ali smiling, wearing a deep teal headscarf',
+  },
+  {
+    name: 'Nauman Umair',
+    title: 'Co-founder & Tax Consultant',
+    bio: 'In practice since 2011, Nauman looks after accounting and tax advisory for SMEs — from corner shops to multi-franchise groups.',
+    image: portraitNauman,
+    alt: 'Illustrated portrait of Nauman Umair smiling, with a beard, wearing a teal gilet',
+  },
+];
+
+const credentials = [
+  'Regulated by the ACCA',
+  'Registered statutory auditors',
+  'Certified Xero partners',
+];
+---
+
+<BaseLayout
+  title="About | Beyond Accounts"
+  description="An independent Glasgow firm founded by Sadia Ali — chartered certified accountants and registered auditors specialising in dentists, small businesses, and charities."
+>
+  <PageHero
+    title="About Beyond Accounts"
+    intro="Beyond Accounts was founded in Glasgow by Sadia Ali and has quickly built a reputation for excellent advice and first-class service. We work with clients across Scotland and the wider UK — dental practices, small businesses, and charities — and we’re a Xero-only practice by deliberate choice."
+    showCtas={false}
+  />
+
+  <!-- How we work -->
+  <section class="bg-brand-aqua/20">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <h2 class="text-center text-3xl font-semibold text-brand">How we work</h2>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {
+          howWeWork.map(({ title, text }) => (
+            <div class="rounded-2xl bg-white p-7 shadow-sm">
+              <h3 class="text-xl font-semibold text-brand">{title}</h3>
+              <p class="mt-3 leading-relaxed">{text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Founders -->
+  <section>
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <h2 class="text-center text-3xl font-semibold text-brand">The founders</h2>
+      <div class="mx-auto mt-10 grid max-w-4xl gap-10 sm:grid-cols-2">
+        {
+          founders.map(({ name, title, bio, image, alt }) => (
+            <div class="text-center">
+              <Image
+                src={image}
+                widths={[400, 800]}
+                sizes="(min-width: 640px) 320px, 80vw"
+                alt={alt}
+                class="mx-auto w-full max-w-xs rounded-2xl bg-brand-aqua/20"
+              />
+              <h3 class="mt-6 text-xl font-semibold text-brand">{name}</h3>
+              <p class="mt-1 font-medium text-brand-mid">{title}</p>
+              <p class="mx-auto mt-3 max-w-sm leading-relaxed">{bio}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Credentials band -->
+  <section class="dark-surface bg-brand text-white">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <ul class="flex flex-wrap items-center justify-center gap-x-12 gap-y-4 text-center">
+        {
+          credentials.map((c) => (
+            <li class="flex items-center gap-3 font-medium">
+              <svg class="h-6 w-6 text-brand-aqua" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+              </svg>
+              {c}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Let’s get acquainted"
+    text="A free consultation costs nothing and commits you to nothing — just a conversation about your business and how we can help."
+  />
+</BaseLayout>

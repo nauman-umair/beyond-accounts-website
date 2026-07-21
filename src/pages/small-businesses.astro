@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Testimonial from '../components/Testimonial.astro';
+import { testimonials } from '../data/testimonials';
+import smallBusinesses from '../assets/illustrations/small-businesses.png';
+
+const startUpSupport = [
+  'Choosing the right structure — sole trader, partnership, or limited company',
+  'Company formation and Companies House registrations',
+  'Registering for the right taxes at the right time',
+  'Xero set up properly from day one',
+  'Business plans and financial forecasts for banks or investors',
+];
+
+const establishedSupport = [
+  'Annual accounts and corporation tax',
+  'Self Assessment for directors and sole traders',
+  'VAT returns and scheme advice',
+  'Payroll and auto-enrolment',
+  'Management accounts when you need more than year-end numbers',
+];
+---
+
+<BaseLayout
+  title="Accountants for Small Businesses & Start-ups in Glasgow | Beyond Accounts"
+  description="Glasgow accountants for small businesses and start-ups: formation, accounts, tax, VAT, payroll, and Xero — fixed fees agreed up front and advice in plain English."
+>
+  <PageHero
+    title="Accountants for small businesses and start-ups"
+    intro="Whether you’re registering your first business or running an established company, you get the same thing from us: clear advice, fees agreed up front, and one tidy set of cloud books in Xero."
+    image={smallBusinesses}
+    imageAlt="Shopfront and laptop linked by an arrow rising towards a flag"
+  />
+
+  <!-- Start-up support -->
+  <section class="bg-brand-aqua/20">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <div class="grid gap-10 lg:grid-cols-2">
+        <div>
+          <h2 class="text-3xl font-semibold text-brand">Starting up</h2>
+          <p class="mt-4 leading-relaxed">
+            Starting a business is exciting — and a bit daunting. With Beyond
+            Accounts beside you, you won’t be going it alone. We’ll help you
+            make the big early decisions properly, then handle the paperwork
+            that follows:
+          </p>
+          <ul class="mt-6 space-y-3">
+            {
+              startUpSupport.map((item) => (
+                <li class="flex items-start gap-3 leading-relaxed">
+                  <svg class="mt-1 h-5 w-5 shrink-0 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                  </svg>
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-3xl font-semibold text-brand">Up and running</h2>
+          <p class="mt-4 leading-relaxed">
+            Once you’re trading, we keep the compliance calendar off your desk
+            and the numbers working for you — with proactive suggestions,
+            not just filings:
+          </p>
+          <ul class="mt-6 space-y-3">
+            {
+              establishedSupport.map((item) => (
+                <li class="flex items-start gap-3 leading-relaxed">
+                  <svg class="mt-1 h-5 w-5 shrink-0 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                  </svg>
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Xero-only -->
+  <section>
+    <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+      <h2 class="text-3xl font-semibold text-brand">Why we only work in Xero</h2>
+      <div class="mt-6 space-y-5 leading-relaxed">
+        <p>
+          Most firms support half a dozen bookkeeping systems adequately. We
+          chose to master one. As certified Xero partners running a Xero-only
+          practice, every client’s books live on the same platform — which
+          means cleaner data, faster answers to your questions, and no time
+          lost wrestling unfamiliar software.
+        </p>
+        <p>
+          Already on spreadsheets or another system? Migration to Xero is
+          included when you join, and we’ll show you the handful of features
+          you’ll actually use day to day.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="border-t border-brand/10">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <h2 class="text-center text-3xl font-semibold text-brand">From businesses like yours</h2>
+      <div class="mx-auto mt-10 grid max-w-4xl gap-6 md:grid-cols-2">
+        <Testimonial {...testimonials.amna} />
+        <Testimonial {...testimonials.hajra} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    heading="Start the conversation"
+    text="Tell us where your business is — an idea, a first year, or a fully-fledged company — and we’ll tell you exactly how we’d help."
+  />
+</BaseLayout>

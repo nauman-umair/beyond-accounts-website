@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import '@fontsource/montserrat/latin-400.css';
+import '@fontsource/montserrat/latin-500.css';
+import '@fontsource/montserrat/latin-600.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+import logoHorizontal from '../assets/logo-horizontal.png';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Absolute-from-root path of the OG image; defaults to the brand card. */
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+}
+
+const { title, description, ogImage = '/og-default.png', ogType = 'website' } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImageAbs = new URL(ogImage, Astro.site);
+const logoAbs = new URL(logoHorizontal.src, Astro.site);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'AccountingService',
+  '@id': `${site.url}/#organisation`,
+  name: site.name,
+  legalName: site.legalName,
+  description: site.description,
+  url: site.url,
+  logo: logoAbs.href,
+  image: ogImageAbs.href,
+  telephone: '+441416111313',
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${site.address.unit}, ${site.address.park}`,
+    addressLocality: site.address.city,
+    addressRegion: 'Scotland',
+    postalCode: site.address.postcode,
+    addressCountry: 'GB',
+  },
+  areaServed: ['Glasgow', 'Scotland', 'United Kingdom'],
+  identifier: {
+    '@type': 'PropertyValue',
+    name: 'Companies House registration number',
+    value: site.companyNumber,
+  },
+  sameAs: [
+    site.companiesHouseUrl,
+    site.linkedin,
+    site.accaUrl,
+    site.auditRegisterUrl,
+    site.googleMapsUrl,
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageAbs} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="alternate" type="application/rss+xml" title="Beyond Accounts blog" href={new URL('/rss.xml', Astro.site)} />
+    <meta name="generator" content={Astro.generator} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <slot name="head" />
+  </head>
+  <body class="min-h-screen bg-white text-ink antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-brand focus:px-5 focus:py-3 focus:font-semibold focus:text-white"
+    >
+      Skip to main content
+    </a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

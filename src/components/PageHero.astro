@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  intro: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  showCtas?: boolean;
+}
+
+const { title, intro, image, imageAlt = '', showCtas = true } = Astro.props;
+---
+
+<section class="overflow-hidden">
+  <div
+    class:list={[
+      'mx-auto max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:py-18',
+      image ? 'grid items-center lg:grid-cols-2' : '',
+    ]}
+  >
+    <div>
+      <h1 class="text-4xl font-semibold leading-tight text-brand sm:text-[2.75rem]">{title}</h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed">{intro}</p>
+      {
+        showCtas && (
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a
+              href={site.bookingUrl}
+              target="_blank"
+              rel="noopener"
+              class="rounded-full bg-brand-orange px-6 py-3.5 font-semibold text-ink transition hover:brightness-95"
+            >
+              Book a free consultation<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a
+              href="/contact#discovery-form"
+              class="rounded-full border-2 border-brand px-6 py-3.5 font-semibold text-brand transition hover:bg-brand hover:text-white"
+            >
+              Tell us about your business
+            </a>
+          </div>
+        )
+      }
+    </div>
+    {
+      image && (
+        <div class="flex justify-center">
+          <Image
+            src={image}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1024px) 480px, 90vw"
+            alt={imageAlt}
+            class="w-full max-w-md lg:max-w-lg"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      )
+    }
+  </div>
+</section>
