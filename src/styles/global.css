@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Brand palette — brand guidelines PDF, Jan 2025 */
+  --color-brand: #004b4a; /* deep teal — primary */
+  --color-brand-mid: #3f7c7b; /* muted teal — secondary */
+  --color-brand-aqua: #bffcfa; /* pale aqua — tints/highlights */
+  --color-brand-orange: #ff864b; /* orange — CTAs and accents only */
+  --color-ink: #111111; /* near-black for body text / fine detail */
+
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Visible, high-contrast keyboard focus everywhere */
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .dark-surface :focus-visible {
+    outline-color: var(--color-brand-aqua);
+  }
+
+  strong {
+    font-weight: 600;
+  }
+}
