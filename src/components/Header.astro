@@ -1,7 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/logo-horizontal.png';
+import logo from '../assets/logo-horizontal-blue.png';
 import { site, nav } from '../data/site';
+
+// #00538C — the "little splash of blue" (HANDOVER §3). Header-only: logo
+// wordmark + nav links. Deliberately kept out of the @theme palette so it
+// can't leak into the rest of the site.
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) =>
@@ -11,7 +15,7 @@ const isCurrent = (href: string) =>
 <header class="sticky top-0 z-50 border-b border-brand/10 bg-white/95 backdrop-blur">
   <div class="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
     <a href="/" class="flex shrink-0 items-center" aria-label="Beyond Accounts — home">
-      <Image src={logo} alt="Beyond Accounts" class="h-10 w-auto" densities={[1, 2]} loading="eager" />
+      <Image src={logo} alt="Beyond Accounts" class="h-10 w-auto" width={480} densities={[1, 2]} loading="eager" />
     </a>
 
     <nav class="hidden items-center gap-5 xl:flex" aria-label="Main">
@@ -21,8 +25,8 @@ const isCurrent = (href: string) =>
             href={href}
             aria-current={isCurrent(href) ? 'page' : undefined}
             class:list={[
-              'text-sm font-medium text-ink transition-colors hover:text-brand-mid',
-              isCurrent(href) && 'font-semibold text-brand underline decoration-brand-orange decoration-2 underline-offset-8',
+              'text-sm font-medium text-[#00538C] underline-offset-8 hover:underline hover:decoration-2',
+              isCurrent(href) && 'font-semibold underline decoration-brand-orange decoration-2',
             ]}
           >
             {label}
@@ -69,8 +73,8 @@ const isCurrent = (href: string) =>
                 href={href}
                 aria-current={isCurrent(href) ? 'page' : undefined}
                 class:list={[
-                  'block rounded-lg px-3 py-2.5 font-medium hover:bg-brand-aqua/30',
-                  isCurrent(href) && 'font-semibold text-brand',
+                  'block rounded-lg px-3 py-2.5 font-medium text-[#00538C] hover:bg-brand-aqua/30',
+                  isCurrent(href) && 'font-semibold',
                 ]}
               >
                 {label}

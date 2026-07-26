@@ -7,7 +7,7 @@ export const site = {
   legalName: 'Beyond Accounts Limited',
   tagline: 'We look beyond the numbers',
   description:
-    'Independent Scottish firm of chartered certified accountants in Glasgow. Fixed fees, plain English, and specialist expertise for dentists, small businesses, and charities.',
+    'Independent Scottish firm of chartered certified accountants in Glasgow. Fixed fees, plain English, and specialist expertise for charities, small businesses, and dentists.',
   url: 'https://beyondaccounts.co.uk',
 
   phoneDisplay: '0141 611 1313',
@@ -41,9 +41,9 @@ export const site = {
 
 export const nav = [
   { label: 'About', href: '/about' },
-  { label: 'Dentists', href: '/dentists' },
-  { label: 'Small Businesses', href: '/small-businesses' },
   { label: 'Charities', href: '/charities' },
+  { label: 'Small Businesses', href: '/small-businesses' },
+  { label: 'Dentists', href: '/dentists' },
   { label: 'Services', href: '/services' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Blog', href: '/blog' },
